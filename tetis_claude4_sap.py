@@ -260,16 +260,29 @@ class TetrisGame:
             "Liberation Sans", # Linux
             "Arial",         # fallback
         ]
+        # Dynamically scale font size to fit HUD and big text
+        panel_width = PANEL_W - MARGIN
+        hud_font_size = 28
+        big_font_size = 48
         for fname in font_choices:
             try:
-                self.font = pygame.font.SysFont(fname, 28, bold=True)
-                self.bigfont = pygame.font.SysFont(fname, 48, bold=True)
+                font = pygame.font.SysFont(fname, hud_font_size, bold=True)
+                bigfont = pygame.font.SysFont(fname, big_font_size, bold=True)
+                # Shrink font if too wide for panel
+                while font.size("SCORE")[0] > panel_width - 24 and hud_font_size > 16:
+                    hud_font_size -= 2
+                    font = pygame.font.SysFont(fname, hud_font_size, bold=True)
+                while bigfont.size("999999")[0] > panel_width - 24 and big_font_size > 24:
+                    big_font_size -= 2
+                    bigfont = pygame.font.SysFont(fname, big_font_size, bold=True)
+                self.font = font
+                self.bigfont = bigfont
                 break
             except:
                 continue
         else:
-            self.font = pygame.font.Font(None, 28)
-            self.bigfont = pygame.font.Font(None, 48)
+            self.font = pygame.font.Font(None, 24)
+            self.bigfont = pygame.font.Font(None, 32)
 
         self.board = Board()
         self.bag = SevenBag()
