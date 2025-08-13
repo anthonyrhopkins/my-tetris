@@ -527,10 +527,20 @@ class TetrisGame:
         overlay.fill((0, 0, 0, 140))
         self.screen.blit(overlay, (0, 0))
         t = self.bigfont.render(title, False, WHITE)
-        self.screen.blit(t, (int(w // 2 - t.get_width() // 2), int(h // 2 - t.get_height())))
+        t_x = max(0, w // 2 - t.get_width() // 2)
+        t_y = max(0, h // 2 - t.get_height())
+        # Ensure title is not cut off at top or bottom
+        if t_y + t.get_height() > h:
+            t_y = h - t.get_height()
+        self.screen.blit(t, (t_x, t_y))
         if sub:
             s = self.font.render(sub, False, WHITE)
-            self.screen.blit(s, (int(w // 2 - s.get_width() // 2), int(h // 2 + 10)))
+            s_x = max(0, w // 2 - s.get_width() // 2)
+            s_y = t_y + t.get_height() + 10
+            # Ensure subtitle is not cut off at bottom
+            if s_y + s.get_height() > h:
+                s_y = h - s.get_height()
+            self.screen.blit(s, (s_x, s_y))
 
     def run(self):
         while True:
