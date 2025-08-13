@@ -212,9 +212,9 @@ class Board:
         self.grid = new_rows
         return cleared
 
-    def draw(self, surf, ox, oy, cell_size):
+    def draw(self, surf, ox, oy, cell_size, rounded=True):
         # grid background
-        pygame.draw.rect(surf, GRID_BG, (ox - 2, oy - 2 + HIDDEN_ROWS * cell_size, COLS * cell_size + 4, VISIBLE_ROWS * cell_size + 4), border_radius=6)
+        pygame.draw.rect(surf, GRID_BG, (ox - 2, oy - 2 + HIDDEN_ROWS * cell_size, COLS * cell_size + 4, VISIBLE_ROWS * cell_size + 4), border_radius=12 if rounded else 6)
         # cells
         for r in range(HIDDEN_ROWS, ROWS):
             for c in range(COLS):
@@ -223,10 +223,10 @@ class Board:
                 clr = self.grid[r][c]
                 rect = pygame.Rect(x, y, cell_size, cell_size)
                 if clr is None:
-                    pygame.draw.rect(surf, GRID_LINES, rect, 1)
+                    pygame.draw.rect(surf, GRID_LINES, rect, 1, border_radius=8 if rounded else 0)
                 else:
-                    pygame.draw.rect(surf, clr, rect)
-                    pygame.draw.rect(surf, (0, 0, 0), rect, 2)
+                    pygame.draw.rect(surf, clr, rect, border_radius=8 if rounded else 0)
+                    pygame.draw.rect(surf, (255,255,255,40), rect, 2, border_radius=8 if rounded else 0)
 
     def draw_ghost(self, surf, piece, ox, oy, cell):
         ghost = Tetromino(piece.name, piece.x, piece.y)
@@ -430,15 +430,15 @@ class TetrisGame:
                 self.try_lock_and_spawn()
                 break
 
-    def draw_piece(self, surf, piece, ox, oy, cell, outline=True):
+    def draw_piece(self, surf, piece, ox, oy, cell, outline=True, rounded=True):
         for x, y in piece.cells():
             if y < HIDDEN_ROWS:
                 continue
             rx = ox + x * cell
             ry = oy + y * cell
             rect = pygame.Rect(rx, ry, cell, cell)
-            pygame.draw.rect(surf, piece.color, rect)
-            pygame.draw.rect(surf, (0, 0, 0), rect, 2)
+            pygame.draw.rect(surf, piece.color, rect, border_radius=8 if rounded else 0)
+            pygame.draw.rect(surf, (255,255,255,60), rect, 2, border_radius=8 if rounded else 0)
 
     def draw_next(self, surf, ox, oy):
         pygame.draw.rect(surf, GRID_BG, (ox, oy, PANEL_W - MARGIN, 140), border_radius=6)
@@ -491,13 +491,19 @@ class TetrisGame:
             y += 20
 
     def render(self):
-        self.screen.fill(BG)
+        # Gradient background
+        for y in range(self.screen.get_height()):
+            ratio = y / self.screen.get_height()
+            r = int(30 * (1 - ratio) + 10 * ratio)
+            g = int(30 * (1 - ratio) + 10 * ratio)
+            b = int(60 * (1 - ratio) + 20 * ratio)
+            pygame.draw.line(self.screen, (r, g, b), (0, y), (self.screen.get_width(), y))
         grid_x = MARGIN
         grid_y = MARGIN - HIDDEN_ROWS * CELL
-        self.board.draw(self.screen, grid_x, grid_y, CELL)
+        self.board.draw(self.screen, grid_x, grid_y, CELL, rounded=True)
         # ghost then current piece for clarity
         self.board.draw_ghost(self.screen, self.curr, grid_x, grid_y, CELL)
-        self.draw_piece(self.screen, self.curr, grid_x, grid_y, CELL)
+        self.draw_piece(self.screen, self.curr, grid_x, grid_y, CELL, rounded=True)
         # HUD
         panel_x = MARGIN * 2 + COLS * CELL
         self.draw_hud(self.screen, panel_x, MARGIN)
