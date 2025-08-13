@@ -254,11 +254,11 @@ class TetrisGame:
         self.clock = pygame.time.Clock()
         # Use a modern font if available, fallback to system sans-serif
         try:
-            self.font = pygame.font.SysFont("Montserrat", 22, bold=True)
-            self.bigfont = pygame.font.SysFont("Montserrat", 40, bold=True)
-        except:
-            self.font = pygame.font.SysFont("Arial", 22, bold=True)
+            self.font = pygame.font.SysFont("Arial", 24, bold=True)
             self.bigfont = pygame.font.SysFont("Arial", 40, bold=True)
+        except:
+            self.font = pygame.font.Font(None, 24)
+            self.bigfont = pygame.font.Font(None, 40)
 
         self.board = Board()
         self.bag = SevenBag()
