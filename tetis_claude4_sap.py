@@ -253,12 +253,23 @@ class TetrisGame:
         pygame.display.set_caption("Tetris 2035")
         self.clock = pygame.time.Clock()
         # Use a modern font if available, fallback to system sans-serif
-        try:
-            self.font = pygame.font.SysFont("Arial", 24, bold=True)
-            self.bigfont = pygame.font.SysFont("Arial", 40, bold=True)
-        except:
-            self.font = pygame.font.Font(None, 24)
-            self.bigfont = pygame.font.Font(None, 40)
+        # Try modern system fonts for best appearance
+        font_choices = [
+            "Segoe UI",      # Windows
+            "San Francisco", # macOS
+            "Liberation Sans", # Linux
+            "Arial",         # fallback
+        ]
+        for fname in font_choices:
+            try:
+                self.font = pygame.font.SysFont(fname, 28, bold=True)
+                self.bigfont = pygame.font.SysFont(fname, 48, bold=True)
+                break
+            except:
+                continue
+        else:
+            self.font = pygame.font.Font(None, 28)
+            self.bigfont = pygame.font.Font(None, 48)
 
         self.board = Board()
         self.bag = SevenBag()
