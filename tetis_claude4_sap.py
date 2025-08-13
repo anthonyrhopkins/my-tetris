@@ -447,8 +447,8 @@ class TetrisGame:
 
     def draw_next(self, surf, ox, oy):
         pygame.draw.rect(surf, GRID_BG, (ox, oy, PANEL_W - MARGIN, 140), border_radius=6)
-        label = self.font.render("NEXT", True, WHITE)
-        surf.blit(label, (ox + 10, oy + 8))
+        label = self.font.render("NEXT", False, WHITE)
+        surf.blit(label, (int(ox + 10), int(oy + 8)))
         # draw next piece centered in a 4x4 mini-grid
         mat = SHAPE_MATS[self.next_name]
         color = COLORS[self.next_name]
@@ -458,7 +458,7 @@ class TetrisGame:
         for r in range(4):
             for c in range(4):
                 if mat[r][c]:
-                    rect = pygame.Rect(start_x + c * mini, start_y + r * mini, mini, mini)
+                    rect = pygame.Rect(int(start_x + c * mini), int(start_y + r * mini), mini, mini)
                     pygame.draw.rect(surf, color, rect)
                     pygame.draw.rect(surf, (0, 0, 0), rect, 2)
 
@@ -467,19 +467,19 @@ class TetrisGame:
         y = top_y + 160
         pygame.draw.rect(surf, GRID_BG, (panel_x, y, PANEL_W - MARGIN, 180), border_radius=6)
         y += 10
-        surf.blit(self.font.render(f"SCORE", True, DIM), (panel_x + 12, y))
+        surf.blit(self.font.render(f"SCORE", False, DIM), (int(panel_x + 12), int(y)))
         y += 26
-        surf.blit(self.bigfont.render(f"{self.score}", True, WHITE), (panel_x + 12, y))
+        surf.blit(self.bigfont.render(f"{self.score}", False, WHITE), (int(panel_x + 12), int(y)))
         y += 46
-        surf.blit(self.font.render(f"LEVEL", True, DIM), (panel_x + 12, y))
-        surf.blit(self.font.render(f"LINES", True, DIM), (panel_x + 120, y))
+        surf.blit(self.font.render(f"LEVEL", False, DIM), (int(panel_x + 12), int(y)))
+        surf.blit(self.font.render(f"LINES", False, DIM), (int(panel_x + 120), int(y)))
         y += 24
-        surf.blit(self.font.render(f"{self.level}", True, WHITE), (panel_x + 12, y))
-        surf.blit(self.font.render(f"{self.lines}", True, WHITE), (panel_x + 120, y))
+        surf.blit(self.font.render(f"{self.level}", False, WHITE), (int(panel_x + 12), int(y)))
+        surf.blit(self.font.render(f"{self.lines}", False, WHITE), (int(panel_x + 120), int(y)))
 
         y += 56
         pygame.draw.rect(surf, GRID_BG, (panel_x, y - 8, PANEL_W - MARGIN, 130), border_radius=6)
-        surf.blit(self.font.render("CONTROLS", True, DIM), (panel_x + 12, y))
+        surf.blit(self.font.render("CONTROLS", False, DIM), (int(panel_x + 12), int(y)))
         y += 24
         controls = [
             "←/→: Move",
@@ -492,7 +492,7 @@ class TetrisGame:
             "R: Restart (when over)",
         ]
         for line in controls:
-            surf.blit(self.font.render(line, True, WHITE), (panel_x + 12, y))
+            surf.blit(self.font.render(line, False, WHITE), (int(panel_x + 12), int(y)))
             y += 20
 
     def render(self):
@@ -525,11 +525,11 @@ class TetrisGame:
         overlay = pygame.Surface((w, h), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 140))
         self.screen.blit(overlay, (0, 0))
-        t = self.bigfont.render(title, True, WHITE)
-        self.screen.blit(t, (w // 2 - t.get_width() // 2, h // 2 - t.get_height()))
+        t = self.bigfont.render(title, False, WHITE)
+        self.screen.blit(t, (int(w // 2 - t.get_width() // 2), int(h // 2 - t.get_height())))
         if sub:
-            s = self.font.render(sub, True, WHITE)
-            self.screen.blit(s, (w // 2 - s.get_width() // 2, h // 2 + 10))
+            s = self.font.render(sub, False, WHITE)
+            self.screen.blit(s, (int(w // 2 - s.get_width() // 2), int(h // 2 + 10)))
 
     def run(self):
         while True:
