@@ -250,10 +250,15 @@ class TetrisGame:
         w = MARGIN * 3 + COLS * CELL + PANEL_W
         h = MARGIN * 2 + VISIBLE_ROWS * CELL
         self.screen = pygame.display.set_mode((w, h))
-        pygame.display.set_caption("Pygame Tetris")
+        pygame.display.set_caption("Tetris 2035")
         self.clock = pygame.time.Clock()
-        self.font = pygame.font.SysFont("consolas", 20)
-        self.bigfont = pygame.font.SysFont("consolas", 36, bold=True)
+        # Use a modern font if available, fallback to system sans-serif
+        try:
+            self.font = pygame.font.SysFont("Montserrat", 22, bold=True)
+            self.bigfont = pygame.font.SysFont("Montserrat", 40, bold=True)
+        except:
+            self.font = pygame.font.SysFont("Arial", 22, bold=True)
+            self.bigfont = pygame.font.SysFont("Arial", 40, bold=True)
 
         self.board = Board()
         self.bag = SevenBag()
